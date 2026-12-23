@@ -1,0 +1,23 @@
+name: Web Security Monitor
+on:
+  schedule:
+    - cron: "43 3 * * *" # 9:13 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sites
+        run: python3 check.py
+      - name: Commit if changed
+        run: |
+          git config user.name "anushka564"
+          git config user.email "271018306+anushka564@users.noreply.github.com"
+          git add REPORT.md
+          git diff --cached --quiet || git commit -m "Update web security report"
+          git push
